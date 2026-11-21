@@ -274,7 +274,7 @@ if [[ -n "$func" ]]; then
 fi
 
 while read -r line <&3; do
-  [[ -z "$line" || "$line" == \#* ]] && continue
+  [[ -z "$line" || "$line" == "#"* ]] && continue
   if declare -f "$line" >/dev/null; then
     "$line"
   else
