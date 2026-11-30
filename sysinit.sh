@@ -188,7 +188,6 @@ configure_ufw() {
   require_distro debian || return 1
   pkg_install ufw || return 1
   warning "Enabling ufw firewall"
-  sudo ufw allow from 192.168.1.0/24
   sudo ufw allow 22/tcp
   sudo ufw --force enable
   message "ufw enabled"
