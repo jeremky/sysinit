@@ -125,16 +125,6 @@ install_npm() {
   fi
 }
 
-install_herdr() {
-  warning "Installing herdr"
-  curl -fsSL https://releases.herdr.dev/app/install.sh | sh || {
-    error "Error while installing herdr"
-    return 1
-  }
-  message "herdr installation complete"
-  echo
-}
-
 install_claude() {
   warning "Installing claude"
   curl -fsSL https://claude.ai/install.sh | bash || {
