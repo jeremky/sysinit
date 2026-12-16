@@ -13,7 +13,6 @@ treated as `debian`). Its configuration is loaded from `config/<distro>/`.
 | `install_packages`  | updates the system and installs `packages.cfg`            | debian, fedora, solus |
 | `enable_flathub`    | installs flatpak if needed and adds Flathub               | all                   |
 | `install_flatpaks`  | installs the apps listed in `flatpaks.cfg`                | all                   |
-| `install_npm`       | installs Node.js and the global npm packages in `npm.cfg` | debian, fedora, solus |
 | `install_claude`    | installs Claude Code for the current user                 | all                   |
 | `install_webi`      | installs the webi package manager for the current user    | all                   |
 | `init_passwd`       | changes the password of the current user                  | steamos               |
@@ -28,9 +27,6 @@ treated as `debian`). Its configuration is loaded from `config/<distro>/`.
 >
 > On SteamOS, keep `init_passwd` first in `config.cfg`: the `deck` user has no
 > password until it runs, so `sudo` can't be used before that.
->
-> `install_npm` installs packages globally (`npm -g`). Run `sudo npm -g update`
-> to update them.
 
 ## Configuration
 
@@ -40,7 +36,7 @@ Each distro has its own folder in `config/`:
 config/
 ├── debian/   config.cfg packages.cfg
 ├── fedora/   config.cfg packages.cfg
-├── solus/    config.cfg packages.cfg flatpaks.cfg npm.cfg
+├── solus/    config.cfg packages.cfg flatpaks.cfg
 └── steamos/  config.cfg flatpaks.cfg
 ```
 
