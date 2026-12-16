@@ -106,25 +106,6 @@ install_flatpaks() {
   fi
 }
 
-install_npm() {
-  if [[ -f "$nodenpm" ]]; then
-    warning "Installing npm packages"
-    pkg_install nodejs || {
-      error "Error while installing nodejs"
-      return 1
-    }
-    local pkgs
-    mapfile -t pkgs < <(read_list "$nodenpm")
-    [[ ${#pkgs[@]} -eq 0 ]] && return 0
-    sudo npm -g install "${pkgs[@]}" || {
-      error "Error while installing npm packages"
-      return 1
-    }
-    message "npm package installation complete"
-    echo
-  fi
-}
-
 install_claude() {
   warning "Installing claude"
   curl -fsSL https://claude.ai/install.sh | bash || {
@@ -156,7 +137,7 @@ init_passwd() {
   echo
 }
 
-enable_unattended() {
+auto_update() {
   require_distro debian || return 1
   warning "Enabling unattended upgrades"
   pkg_install unattended-upgrades || {
@@ -231,7 +212,6 @@ dir="$(dirname "$0")/config/$distro"
 cfg="$dir/config.cfg"
 list="$dir/packages.cfg"
 apps="$dir/flatpaks.cfg"
-nodenpm="$dir/npm.cfg"
 
 if [[ ! -f "$cfg" ]]; then
   error "File $cfg not found"
