@@ -24,11 +24,15 @@ detect_distro() {
   [[ -f /etc/os-release ]] || return 1
   # shellcheck disable=SC1091
   . /etc/os-release
-  case "$ID" in
-    debian | ubuntu) echo debian ;;
-    fedora | solus | steamos) echo "$ID" ;;
-    *) [[ " $ID_LIKE " == *" debian "* ]] && echo debian ;;
-  esac
+  # Try ID first, then each ID_LIKE entry
+  local id
+  for id in $ID $ID_LIKE; do
+    if [[ -d "$(dirname "$0")/config/$id" ]]; then
+      echo "$id"
+      return 0
+    fi
+  done
+  return 1
 }
 
 pkg_update() {
