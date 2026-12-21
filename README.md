@@ -3,8 +3,10 @@
 A single script that automates installing and configuring Debian/Ubuntu, Fedora,
 Solus and SteamOS. It replaces `aptinit`, `dnfinit`, `solusinit` and `steaminit`.
 
-The distribution is detected from `/etc/os-release` (any `ID_LIKE=debian` is
-treated as `debian`). Its configuration is loaded from `config/<distro>/`.
+The distribution is detected from `/etc/os-release`: the script tries `ID`,
+then each entry of `ID_LIKE`, and uses the first one that has a
+`config/<distro>/` folder. Derivatives such as Ubuntu or Linux Mint
+(`ID_LIKE` containing `debian`) therefore use `config/debian/`.
 
 ## Features
 
