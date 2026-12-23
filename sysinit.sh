@@ -110,6 +110,25 @@ install_flatpaks() {
   fi
 }
 
+enable_icons() {
+  local theme="Papirus"
+  if ! command -v gsettings >/dev/null; then
+    error "gsettings is not available"
+    return 1
+  fi
+  if [[ ! -d "/usr/share/icons/$theme" ]]; then
+    error "Icon theme $theme is not installed"
+    return 1
+  fi
+  warning "Enabling $theme icons"
+  gsettings set org.gnome.desktop.interface icon-theme "$theme" || {
+    error "Error while enabling $theme icons"
+    return 1
+  }
+  message "$theme icons enabled"
+  echo
+}
+
 install_claude() {
   warning "Installing claude"
   curl -fsSL https://claude.ai/install.sh | bash || {

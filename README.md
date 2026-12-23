@@ -21,6 +21,7 @@ then each entry of `ID_LIKE`, and uses the first one that has a
 | `auto_update`      | enables unattended upgrades                            | debian                |
 | `configure_ufw`    | installs and enables the ufw firewall                  | debian                |
 | `configure_sshd`   | hardens the OpenSSH server                             | all                   |
+| `enable_icons`     | enables the Papirus icon theme (GNOME)                 | fedora, solus         |
 
 > [!IMPORTANT]
 > `configure_sshd` writes its config to `/etc/ssh/sshd_config.d/<user>.conf`.
