@@ -15,6 +15,7 @@ then each entry of `ID_LIKE`, and uses the first one that has a
 | `install_packages` | updates the system and installs `packages.cfg`         | debian, fedora, solus |
 | `enable_flathub`   | installs flatpak if needed and adds Flathub            | all                   |
 | `install_flatpaks` | installs the apps listed in `flatpaks.cfg`             | all                   |
+| `install_herdr`    | installs the herdr multiplexer for the current user    | all                   |
 | `install_claude`   | installs Claude Code for the current user              | all                   |
 | `install_webi`     | installs the webi package manager for the current user | all                   |
 | `init_passwd`      | changes the password of the current user               | steamos               |
