@@ -204,11 +204,10 @@ configure_sshd() {
     return 1
   fi
   warning "Securing SSH"
-  local conf="/etc/ssh/sshd_config.d/$USER.conf"
+  local conf="/etc/ssh/sshd_config.d/secure.conf"
   sudo tee "$conf" <<EOF
 # Secure Config
 X11Forwarding no
-AllowUsers $USER
 HostKey /etc/ssh/ssh_host_ed25519_key
 PasswordAuthentication yes
 KbdInteractiveAuthentication no
