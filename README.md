@@ -25,7 +25,7 @@ then each entry of `ID_LIKE`, and uses the first one that has a
 | `enable_icons`     | enables the Papirus icon theme (GNOME)                 | fedora, solus         |
 
 > [!IMPORTANT]
-> `configure_sshd` writes its config to `/etc/ssh/sshd_config.d/<user>.conf`.
+> `configure_sshd` writes its config to `/etc/ssh/sshd_config.d/secure.conf`.
 > Password login stays enabled so you can't get locked out: disable it once
 > your ed25519 key is imported.
 >
